@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tva-orange: #C8860A;
+  --color-tva-amber: #F5A623;
+  --color-tva-gold: #F5D78E;
+  --color-tva-dark: #0D0900;
+  --color-tva-brown: #1A1200;
+  --color-tva-muted: #3D2B00;
+  --color-tva-text: #E8C97A;
+  --color-tva-text-dim: #8B6914;
+  --color-tva-green: #4CAF50;
+  --color-tva-red: #C0392B;
+  --color-tva-blue: #1E6FD9;
+  --color-tva-glow: rgba(200, 134, 10, 0.4);
+}
+
+:root {
+  --scanline-opacity: 0.08;
+  --phosphor-blur: 0.4px;
+  --crt-vignette: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%);
+  --flicker-duration: 0.15s;
+}
+
+body {
+  background-color: var(--color-tva-dark);
+  color: var(--color-tva-text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+  92% { opacity: 0.95; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px var(--color-tva-orange); }
+  50% { box-shadow: 0 0 20px var(--color-tva-amber); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes noise {
+  0%, 100% { clip-path: inset(10% 0 80% 0); }
+  20% { clip-path: inset(80% 0 1% 0); }
+  40% { clip-path: inset(1% 0 80% 0); }
+  60% { clip-path: inset(80% 0 10% 0); }
+  80% { clip-path: inset(10% 0 50% 0); }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 20px #00ff00; }
+  50% { box-shadow: 0 0 60px #00ff00; }
+}
+
+@keyframes pulse-green-small {
+  0%, 100% { box-shadow: 0 0 10px #00ff00; transform: scale(1); }
+  50% { box-shadow: 0 0 30px #00ff00; transform: scale(1.05); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 10px #ff0000; transform: scale(1); }
+  50% { box-shadow: 0 0 20px #ff0000; transform: scale(1.05); }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 4s ease-in-out infinite;
+}
+
+.animate-pulse-green-small {
+  animation: pulse-green-small 4s ease-in-out infinite;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 4s ease-in-out infinite;
+}
